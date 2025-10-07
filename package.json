@@ -1,0 +1,57 @@
+{
+  "name": "vector-classifier",
+  "version": "0.1.0",
+  "description": "Retrieval-based classification for structured data using embeddings and Pinecone.",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --dts --format esm,cjs --clean",
+    "dev": "tsup src/index.ts --dts --format esm,cjs --watch",
+    "lint": "biome check .",
+    "fix": "biome fix .",
+    "test": "vitest run",
+    "example": "tsx examples/basic.ts",
+    "cli": "tsx src/cli.ts",
+    "example:clip": "tsx examples/clip-plantnet.ts"
+  },
+  "keywords": [
+    "embeddings",
+    "pinecone",
+    "vector",
+    "classification",
+    "retrieval",
+    "similarity"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@huggingface/inference": "^3.0.2",
+    "@pinecone-database/pinecone": "^3.0.3",
+    "openai": "^4.104.0",
+    "p-limit": "^5.0.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "dotenv": "^16.4.5",
+    "ts-node": "^10.9.2",
+    "tsup": "^8.5.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^2.1.9"
+  }
+}
